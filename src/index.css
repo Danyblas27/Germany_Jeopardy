@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+body {
+  margin: 0;
+  background-color: #0d0d0d;
+  font-family: 'Georgia', serif;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
