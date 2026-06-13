@@ -5,37 +5,27 @@ import ScoreBoard from './components/ScoreBoard';
 
 const INITIAL_LIFELINES = { callTeammate: true, fiftyFifty: true };
 
-/*
-  Identidad: "Lofi Dark Ocean" — Pasteles fríos y piedra cálida, sin estridencias
-  ─────────────────────────────────────────────────────────
-  #1a2332  Azul noche profundo   → fondo principal
-  #243347  Azul pizarra          → paneles / scoreboard
-  #2e5c6e  Teal apagado          → cabeceras de categoría
-  #88b4c8  Azul polvo (pastel)   → puntos, scores, acentos
-  #c8bfb0  Arena cálida          → texto secundario / etiquetas
-  #dde4ec  Blanco azulado        → texto principal
-  #3d5c3a  Verde musgo           → correcto
-  #6b3a3a  Terracota apagada     → incorrecto / steal
-*/
 export const C = {
-  bg:           '#1a2332',
-  panel:        '#243347',
-  header:       '#2e5c6e',
-  headerBorder: '#3d7a90',
-  accent:       '#88b4c8',
-  accentDim:    '#5d8fa8',
-  sand:         '#c8bfb0',
-  text:         '#dde4ec',
-  textDim:      '#6e8399',
-  cardBg:       '#1e2d40',
-  cardBorder:   '#2d4560',
-  correct:      '#3d5c3a',
-  correctText:  '#8fcf8a',
-  wrong:        '#5c3030',
-  wrongText:    '#cf8a8a',
-  stealBg:      '#3d2a1a',
-  stealBorder:  '#8a6040',
-  stealText:    '#d4a070',
+  bg:           '#1A1A1D',
+  panel:        '#13242E',
+  header:       '#1E3A4A',
+  headerBorder: '#2a3a44',
+  accent:       '#F0C040',
+  accentDim:    '#C8A030',
+  sand:         '#9BBFCC',
+  text:         '#E8E0D0',
+  textDim:      '#9BA3A8',
+  cardBg:       '#1E3A4A',
+  cardBorder:   '#2a3a44',
+  correct:      '#1a3a1a',
+  correctText:  '#6fcf6a',
+  wrong:        '#3a1515',
+  wrongText:    '#C0392B',
+  stealBg:      '#2a1f1e',
+  stealBorder:  '#5a2020',
+  stealText:    '#C0392B',
+  catLabel:     '#4A8FA3',
+  catLabelLight:'#9BBFCC',
 };
 
 export default function App() {
@@ -89,13 +79,11 @@ export default function App() {
       {/* ── Header ── */}
       <header className="text-center pt-2 pb-1 flex flex-col items-center gap-1">
         <div className="flex items-center gap-4">
-          <span className="text-4xl">🇩🇪</span>
-          <h1 className="text-5xl font-black tracking-tight" style={{ color: C.accent }}>
+          <h1 className="text-5xl tracking-tight" style={{ color: C.accent, fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 800 }}>
             Das Deutschland-Quiz
           </h1>
-          <span className="text-4xl">🇩🇪</span>
         </div>
-        <p className="text-sm font-semibold tracking-[0.2em] uppercase" style={{ color: C.textDim }}>
+        <p className="text-sm tracking-[0.2em] uppercase" style={{ color: C.textDim, fontFamily: "'DM Sans', sans-serif", fontWeight: 400 }}>
           Germany · Jeopardy-Style Game
         </p>
       </header>
@@ -118,13 +106,12 @@ export default function App() {
             <div key={cat.id}
               className="rounded-2xl p-4 flex flex-col items-center justify-center gap-2 min-h-[108px] text-center"
               style={{
-                backgroundColor: C.header,
-                border: `1px solid ${C.headerBorder}`,
-                boxShadow: '0 4px 16px rgba(0,0,0,0.3)',
+                backgroundColor: cat.color.bg,
+                boxShadow: '0 4px 16px rgba(0,0,0,0.4)',
               }}
             >
               <span className="text-3xl">{cat.emoji}</span>
-              <span className="text-sm font-bold leading-snug" style={{ color: C.text }}>
+              <span className="text-sm leading-snug" style={{ color: cat.color.label, fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 600 }}>
                 {cat.name}
               </span>
             </div>
@@ -139,16 +126,18 @@ export default function App() {
                 <button key={key}
                   onClick={() => openQuestion(cat.id, points)}
                   disabled={done}
-                  className="rounded-2xl font-black text-2xl min-h-[80px] transition-all duration-150"
+                  className="rounded-2xl text-2xl min-h-[80px] transition-all duration-150"
                   style={done
-                    ? { backgroundColor: '#161f2b', border: '1px solid #1e2d3d', color: '#2d4055', cursor: 'not-allowed' }
-                    : { backgroundColor: C.cardBg, border: `1px solid ${C.cardBorder}`, color: C.accent, cursor: 'pointer',
-                        boxShadow: '0 2px 8px rgba(0,0,0,0.25)' }
+                    ? { backgroundColor: '#13242E', color: '#2a3a44', cursor: 'not-allowed',
+                        fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 800 }
+                    : { backgroundColor: cat.color.bg, color: C.accent, cursor: 'pointer',
+                        boxShadow: '0 2px 8px rgba(0,0,0,0.35)',
+                        fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 800 }
                   }
-                  onMouseEnter={e => { if (!done) { e.currentTarget.style.backgroundColor = '#253d58'; e.currentTarget.style.borderColor = C.accent; }}}
-                  onMouseLeave={e => { if (!done) { e.currentTarget.style.backgroundColor = C.cardBg; e.currentTarget.style.borderColor = C.cardBorder; }}}
+                  onMouseEnter={e => { if (!done) e.currentTarget.style.backgroundColor = cat.color.hover; }}
+                  onMouseLeave={e => { if (!done) e.currentTarget.style.backgroundColor = cat.color.bg; }}
                 >
-                  {done ? '✓' : `$${points}`}
+                  {done ? '' : `$${points}`}
                 </button>
               );
             })
@@ -159,25 +148,27 @@ export default function App() {
       {/* ── Footer bar ── */}
       <div className="flex items-center justify-between pt-1">
         <div className="flex items-center gap-3">
-          <span className="text-sm font-semibold" style={{ color: C.textDim }}>Active team:</span>
+          <span className="text-sm" style={{ color: C.textDim, fontFamily: "'DM Sans', sans-serif", fontWeight: 400 }}>Active team:</span>
           <button
             onClick={() => setActiveTeam(t => t === 'team1' ? 'team2' : 'team1')}
-            className="px-5 py-2 rounded-xl font-bold text-sm cursor-pointer transition-all"
-            style={{ backgroundColor: C.header, border: `1px solid ${C.headerBorder}`, color: C.text }}
-            onMouseEnter={e => { e.currentTarget.style.backgroundColor = '#3a7080'; }}
-            onMouseLeave={e => { e.currentTarget.style.backgroundColor = C.header; }}
+            className="px-5 py-2 rounded-xl text-sm cursor-pointer transition-all"
+            style={{ backgroundColor: C.panel, border: `1px solid ${C.headerBorder}`, color: C.text,
+                     fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 600 }}
+            onMouseEnter={e => { e.currentTarget.style.transform = 'scale(1.04)'; }}
+            onMouseLeave={e => { e.currentTarget.style.transform = 'scale(1)'; }}
           >
-            {teamNames[activeTeam]} &nbsp;↔&nbsp; Switch
+            {teamNames[activeTeam]} — Switch
           </button>
         </div>
         <button
           onClick={resetGame}
-          className="px-5 py-2 rounded-xl font-bold text-sm cursor-pointer transition-all"
-          style={{ backgroundColor: '#1e2d40', border: '1px solid #2d4560', color: C.textDim }}
-          onMouseEnter={e => { e.currentTarget.style.color = C.text; e.currentTarget.style.borderColor = '#456'; }}
-          onMouseLeave={e => { e.currentTarget.style.color = C.textDim; e.currentTarget.style.borderColor = '#2d4560'; }}
+          className="px-5 py-2 rounded-xl text-sm cursor-pointer transition-all"
+          style={{ backgroundColor: C.panel, border: `1px solid ${C.headerBorder}`, color: C.textDim,
+                   fontFamily: "'DM Sans', sans-serif", fontWeight: 400 }}
+          onMouseEnter={e => { e.currentTarget.style.transform = 'scale(1.04)'; }}
+          onMouseLeave={e => { e.currentTarget.style.transform = 'scale(1)'; }}
         >
-          🔄 Reset Game
+          Reset Game
         </button>
       </div>
 

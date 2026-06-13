@@ -1,24 +1,15 @@
 import { useState } from 'react';
 import { C } from '../App';
 
-/*
-  Comodines — nueva paleta semántica:
-  📞 Call Teammate → Ámbar cálido  #C8A260  bg #28200E  borde #7A6030
-     Transmite calidez humana/social. Contrasta con los azules fríos de la UI.
-  ✂️ 50/50         → Lavanda pizarra #9B8AC8  bg #1E1A30  borde #5A4A8A
-     Tono intelectual/estratégico. Diferente del acento azul #88B4C8.
-
-  Estado activo → borde doble + glow ámbar apagado para máxima visibilidad en TV
-*/
 
 const LIFELINE_STYLES = {
   callTeammate: {
-    available: { bg: '#28200E', border: '#7A6030', text: '#C8A260' },
-    used:      { bg: '#1a1a1a', border: '#252525', text: '#383838' },
+    available: { bg: '#1E3A4A', border: '#4A8FA3', text: '#9BBFCC' },
+    used:      { bg: '#13242E', border: '#2a3a44', text: '#3a4a50' },
   },
   fiftyFifty: {
-    available: { bg: '#1E1A30', border: '#5A4A8A', text: '#9B8AC8' },
-    used:      { bg: '#1a1a1a', border: '#252525', text: '#383838' },
+    available: { bg: '#1E3A4A', border: '#4A8FA3', text: '#9BBFCC' },
+    used:      { bg: '#13242E', border: '#2a3a44', text: '#3a4a50' },
   },
 };
 
@@ -29,11 +20,8 @@ function TeamPanel({ teamId, teamName, score, lifelines, isActive, onSetActive, 
     <div className="flex-1 rounded-2xl p-5 flex flex-col gap-4 transition-all duration-300"
       style={{
         backgroundColor: C.panel,
-        // Estado activo: borde más grueso + glow ámbar suave para buena visibilidad en TV
-        border: isActive ? '2px solid #C8A260' : `2px solid #2d4560`,
-        boxShadow: isActive
-          ? '0 0 0 1px #7A6030, 0 0 28px rgba(200,162,96,0.14), 0 4px 16px rgba(0,0,0,0.3)'
-          : '0 4px 16px rgba(0,0,0,0.25)',
+        border: isActive ? `2px solid ${C.accent}` : `2px solid #2a3a44`,
+        boxShadow: '0 4px 16px rgba(0,0,0,0.3)',
       }}>
 
       {/* ── Name row ── */}
@@ -49,17 +37,17 @@ function TeamPanel({ teamId, teamName, score, lifelines, isActive, onSetActive, 
         ) : (
           <>
             <h2
-              className="text-2xl font-black cursor-pointer transition-colors"
-              style={{ color: isActive ? '#C8A260' : C.text }}
+              className="text-2xl cursor-pointer transition-colors"
+              style={{ color: isActive ? C.accent : C.text, fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 600 }}
               onClick={() => { setNameInput(teamName); onStartEdit(teamId); }}
               title="Click to rename">
-              {teamName} {isActive && '⭐'}
+              {teamName}
             </h2>
             <button onClick={() => onSetActive(teamId)}
-              className="text-xs px-3 py-1 rounded-full font-bold cursor-pointer transition-all"
+              className="text-xs px-3 py-1 rounded-full cursor-pointer transition-all"
               style={isActive
-                ? { backgroundColor: '#C8A260', color: '#1a1200' }
-                : { backgroundColor: '#1e2d40', color: C.textDim, border: '1px solid #2d4560' }}>
+                ? { backgroundColor: C.accent, color: '#1A1A1D', fontFamily: "'DM Sans', sans-serif", fontWeight: 500 }
+                : { backgroundColor: C.panel, color: C.textDim, border: `1px solid #2a3a44`, fontFamily: "'DM Sans', sans-serif", fontWeight: 500 }}>
               {isActive ? 'ACTIVE' : 'Set Active'}
             </button>
           </>
@@ -68,7 +56,7 @@ function TeamPanel({ teamId, teamName, score, lifelines, isActive, onSetActive, 
 
       {/* ── Score ── */}
       <div className="text-center py-1">
-        <div className="text-6xl font-black" style={{ color: C.accent }}>
+        <div className="text-6xl" style={{ color: C.accent, fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 800 }}>
           ${score.toLocaleString()}
         </div>
       </div>
@@ -76,16 +64,17 @@ function TeamPanel({ teamId, teamName, score, lifelines, isActive, onSetActive, 
       {/* ── Score controls ── */}
       <div className="flex gap-2 justify-center">
         {[
-          { delta: -100, bg: C.wrong,   border: '#7a4040', label: '−100' },
-          { delta:  100, bg: C.correct, border: '#4a7a47', label: '+100' },
-          { delta:  200, bg: C.correct, border: '#4a7a47', label: '+200' },
-          { delta:  500, bg: C.correct, border: '#4a7a47', label: '+500' },
+          { delta: -100, bg: '#3a1515', border: C.wrongText,   label: '−100' },
+          { delta:  100, bg: '#1a3a1a', border: '#2a7a27',     label: '+100' },
+          { delta:  200, bg: '#1a3a1a', border: '#2a7a27',     label: '+200' },
+          { delta:  500, bg: '#1a3a1a', border: '#2a7a27',     label: '+500' },
         ].map(({ delta, bg, border, label }) => (
           <button key={delta} onClick={() => onAdjustScore(teamId, delta)}
-            className="px-3 py-2 rounded-lg font-bold text-sm cursor-pointer transition-all"
-            style={{ backgroundColor: bg, border: `1px solid ${border}`, color: C.text }}
-            onMouseEnter={e => { e.currentTarget.style.filter = 'brightness(1.25)'; }}
-            onMouseLeave={e => { e.currentTarget.style.filter = 'none'; }}>
+            className="px-3 py-2 rounded-lg text-sm cursor-pointer transition-all"
+            style={{ backgroundColor: bg, border: `1px solid ${border}`, color: C.text,
+                     fontFamily: "'DM Sans', sans-serif", fontWeight: 500 }}
+            onMouseEnter={e => { e.currentTarget.style.transform = 'scale(1.06)'; }}
+            onMouseLeave={e => { e.currentTarget.style.transform = 'scale(1)'; }}>
             {label}
           </button>
         ))}
@@ -101,7 +90,7 @@ function TeamPanel({ teamId, teamName, score, lifelines, isActive, onSetActive, 
             <button key={key}
               onClick={() => available && onUseLifeline(teamId, key)}
               disabled={!available}
-              className="flex-1 py-2 rounded-xl font-semibold text-sm transition-all"
+              className="flex-1 py-2 rounded-xl text-sm transition-all"
               style={{
                 backgroundColor: s.bg,
                 border: `1.5px solid ${s.border}`,
@@ -109,9 +98,11 @@ function TeamPanel({ teamId, teamName, score, lifelines, isActive, onSetActive, 
                 cursor: available ? 'pointer' : 'not-allowed',
                 textDecoration: available ? 'none' : 'line-through',
                 opacity: available ? 1 : 0.45,
+                fontFamily: "'DM Sans', sans-serif",
+                fontWeight: 500,
               }}
-              onMouseEnter={e => { if (available) e.currentTarget.style.filter = 'brightness(1.2)'; }}
-              onMouseLeave={e => { e.currentTarget.style.filter = 'none'; }}>
+              onMouseEnter={e => { if (available) e.currentTarget.style.transform = 'scale(1.04)'; }}
+              onMouseLeave={e => { e.currentTarget.style.transform = 'scale(1)'; }}>
               {label}
             </button>
           );

@@ -6,6 +6,7 @@ const LETTERS = ['A', 'B', 'C', 'D'];
 
 export default function QuestionModal({ categoryId, points, question, activeTeam, teamNames, lifelines, onClose, onUseLifeline, onSwitchTeam }) {
   const category = CATEGORIES.find(c => c.id === categoryId);
+  const catColor = category?.color ?? { bg: '#13242E', label: C.catLabelLight, hover: '#1E3A4A' };
 
   const [phase, setPhase] = useState('answering');           // 'answering' | 'steal' | 'reveal'
   const [firstTeam]  = useState(activeTeam);
@@ -63,9 +64,9 @@ export default function QuestionModal({ categoryId, points, question, activeTeam
 
       <div className="w-full max-w-4xl rounded-3xl p-8 flex flex-col gap-6"
         style={{
-          backgroundColor: '#1c2d42',
-          border: `1.5px solid ${C.cardBorder}`,
-          boxShadow: '0 32px 64px rgba(0,0,0,0.55)',
+          backgroundColor: '#13242E',
+          border: `1.5px solid #2a3a44`,
+          boxShadow: '0 32px 64px rgba(0,0,0,0.65)',
         }}>
 
         {/* ── Top row ── */}
@@ -73,43 +74,47 @@ export default function QuestionModal({ categoryId, points, question, activeTeam
           {/* Category + points */}
           <div className="flex items-center gap-3">
             <div className="w-12 h-12 rounded-xl flex items-center justify-center text-2xl"
-              style={{ backgroundColor: C.header }}>
+              style={{ backgroundColor: catColor.bg }}>
               {category?.emoji}
             </div>
             <div>
-              <div className="text-xs font-bold uppercase tracking-widest" style={{ color: C.textDim }}>
+              <div className="text-xs uppercase tracking-widest" style={{ color: catColor.label, fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 600 }}>
                 {category?.name}
               </div>
-              <div className="text-3xl font-black" style={{ color: C.accent }}>${points}</div>
+              <div className="text-3xl" style={{ color: C.accent, fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 800 }}>${points}</div>
             </div>
           </div>
 
           {/* Phase badge */}
           {phase === 'answering' && (
-            <div className="px-4 py-2 rounded-xl font-bold text-sm"
-              style={{ backgroundColor: '#1e3050', border: `1px solid ${C.accentDim}`, color: C.accent }}>
-              🎯 {teamNames[firstTeam]}'s Turn
+            <div className="px-4 py-2 rounded-xl text-sm"
+              style={{ backgroundColor: '#1E3A4A', border: `1px solid ${C.accentDim}`, color: C.accent,
+                       fontFamily: "'DM Sans', sans-serif", fontWeight: 500 }}>
+              {teamNames[firstTeam]}'s Turn
             </div>
           )}
           {phase === 'steal' && (
-            <div className="px-4 py-2 rounded-xl font-bold text-sm animate-pulse"
-              style={{ backgroundColor: C.stealBg, border: `1px solid ${C.stealBorder}`, color: C.stealText }}>
-              🔥 STEAL — {teamNames[stealTeam]}!
+            <div className="px-4 py-2 rounded-xl text-sm animate-pulse"
+              style={{ backgroundColor: C.stealBg, border: `1px solid ${C.stealBorder}`, color: C.stealText,
+                       fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 800 }}>
+              STEAL — {teamNames[stealTeam]}!
             </div>
           )}
           {phase === 'reveal' && (
-            <div className="px-4 py-2 rounded-xl font-bold text-sm"
+            <div className="px-4 py-2 rounded-xl text-sm"
               style={{ backgroundColor: winner ? C.correct : C.wrong,
                 border: `1px solid ${winner ? C.correctText : C.wrongText}`,
-                color: winner ? C.correctText : C.wrongText }}>
-              {winner ? `🏆 ${teamNames[winner]} wins $${points}!` : '❌ No points awarded'}
+                color: winner ? C.correctText : C.wrongText,
+                fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 800 }}>
+              {winner ? `${teamNames[winner]} wins $${points}!` : 'No points awarded'}
             </div>
           )}
         </div>
 
         {/* ── Question ── */}
-        <div className="rounded-2xl px-8 py-6 text-center text-2xl font-semibold leading-snug"
-          style={{ backgroundColor: C.header, border: `1px solid ${C.headerBorder}`, color: C.text, lineHeight: 1.5 }}>
+        <div className="rounded-2xl px-8 py-6 text-center text-2xl leading-snug"
+          style={{ backgroundColor: catColor.bg, color: C.text, lineHeight: 1.5,
+                   fontFamily: "'DM Sans', sans-serif", fontWeight: 400 }}>
           {question.question}
         </div>
 
@@ -124,7 +129,7 @@ export default function QuestionModal({ categoryId, points, question, activeTeam
             const s = VS[v];
             return (
               <button key={i} onClick={() => handlePick(i)}
-                className="rounded-2xl p-4 text-left text-lg font-semibold flex items-start gap-3 transition-all duration-150"
+                className="rounded-2xl p-4 text-left text-lg flex items-start gap-3 transition-all duration-150"
                 style={{
                   backgroundColor: s.bg,
                   border: `1.5px solid ${s.border}`,
@@ -132,16 +137,16 @@ export default function QuestionModal({ categoryId, points, question, activeTeam
                   cursor: s.clickable ? 'pointer' : 'default',
                   opacity: s.dim ?? 1,
                   textDecoration: s.strike ? 'line-through' : 'none',
+                  fontFamily: "'DM Sans', sans-serif",
+                  fontWeight: 400,
                 }}
-                onMouseEnter={e => { if (s.clickable) e.currentTarget.style.filter = 'brightness(1.18)'; }}
-                onMouseLeave={e => { e.currentTarget.style.filter = 'none'; }}>
-                <span className="text-xs font-black px-2 py-1 rounded-lg shrink-0 mt-0.5 min-w-[26px] text-center"
-                  style={{ backgroundColor: s.badge, color: '#1a2332' }}>
+                onMouseEnter={e => { if (s.clickable) e.currentTarget.style.transform = 'scale(1.02)'; }}
+                onMouseLeave={e => { e.currentTarget.style.transform = 'scale(1)'; }}>
+                <span className="text-xs px-2 py-1 rounded-lg shrink-0 mt-0.5 min-w-[26px] text-center"
+                  style={{ backgroundColor: s.badge, color: '#1A1A1D', fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 800 }}>
                   {LETTERS[i]}
                 </span>
                 <span className="flex-1">{opt}</span>
-                {v === 'correct' && <span className="ml-auto shrink-0 text-lg">✅</span>}
-                {v === 'wrong'   && <span className="ml-auto shrink-0 text-lg">❌</span>}
               </button>
             );
           })}
@@ -149,9 +154,10 @@ export default function QuestionModal({ categoryId, points, question, activeTeam
 
         {/* ── Steal banner ── */}
         {phase === 'steal' && (
-          <div className="text-center py-3 rounded-2xl font-semibold text-base animate-pulse"
-            style={{ backgroundColor: C.stealBg, border: `1px solid ${C.stealBorder}`, color: C.stealText }}>
-            ⚠️&nbsp; {teamNames[firstTeam]} answered incorrectly — {teamNames[stealTeam]}, you can steal&nbsp;${points}!
+          <div className="text-center py-3 rounded-2xl text-base animate-pulse"
+            style={{ backgroundColor: C.stealBg, border: `1px solid ${C.stealBorder}`, color: C.stealText,
+                     fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 800 }}>
+            {teamNames[firstTeam]} answered incorrectly — {teamNames[stealTeam]}, you can steal ${points}!
           </div>
         )}
 
@@ -163,34 +169,35 @@ export default function QuestionModal({ categoryId, points, question, activeTeam
                 {/* 50/50 — lavanda pizarra */}
                 <button onClick={handle50}
                   disabled={!lifelines[currentTeam]?.fiftyFifty || hiddenIdxs.length > 0}
-                  className="px-4 py-2 rounded-xl font-semibold text-sm transition-all"
+                  className="px-4 py-2 rounded-xl text-sm transition-all"
                   style={{
-                    backgroundColor: '#1E1A30',
-                    border: `1.5px solid ${(!lifelines[currentTeam]?.fiftyFifty || hiddenIdxs.length > 0) ? '#252535' : '#5A4A8A'}`,
-                    color: (!lifelines[currentTeam]?.fiftyFifty || hiddenIdxs.length > 0) ? '#383848' : '#9B8AC8',
+                    backgroundColor: '#1E3A4A',
+                    border: `1.5px solid ${(!lifelines[currentTeam]?.fiftyFifty || hiddenIdxs.length > 0) ? '#2a3a44' : '#4A8FA3'}`,
+                    color: (!lifelines[currentTeam]?.fiftyFifty || hiddenIdxs.length > 0) ? '#3a4a50' : '#9BBFCC',
                     opacity: (!lifelines[currentTeam]?.fiftyFifty || hiddenIdxs.length > 0) ? 0.4 : 1,
                     cursor: (!lifelines[currentTeam]?.fiftyFifty || hiddenIdxs.length > 0) ? 'not-allowed' : 'pointer',
                     textDecoration: (!lifelines[currentTeam]?.fiftyFifty) ? 'line-through' : 'none',
+                    fontFamily: "'DM Sans', sans-serif", fontWeight: 500,
                   }}
-                  onMouseEnter={e => { if (lifelines[currentTeam]?.fiftyFifty && hiddenIdxs.length === 0) e.currentTarget.style.filter = 'brightness(1.2)'; }}
-                  onMouseLeave={e => { e.currentTarget.style.filter = 'none'; }}>
+                  onMouseEnter={e => { if (lifelines[currentTeam]?.fiftyFifty && hiddenIdxs.length === 0) e.currentTarget.style.transform = 'scale(1.04)'; }}
+                  onMouseLeave={e => { e.currentTarget.style.transform = 'scale(1)'; }}>
                   ✂️ 50/50 — {teamNames[currentTeam]}
                 </button>
 
-                {/* Call Teammate — ámbar cálido */}
                 <button onClick={handleCall}
                   disabled={!lifelines[currentTeam]?.callTeammate}
-                  className="px-4 py-2 rounded-xl font-semibold text-sm transition-all"
+                  className="px-4 py-2 rounded-xl text-sm transition-all"
                   style={{
-                    backgroundColor: '#28200E',
-                    border: `1.5px solid ${!lifelines[currentTeam]?.callTeammate ? '#252515' : '#7A6030'}`,
-                    color: !lifelines[currentTeam]?.callTeammate ? '#383820' : '#C8A260',
+                    backgroundColor: '#1E3A4A',
+                    border: `1.5px solid ${!lifelines[currentTeam]?.callTeammate ? '#2a3a44' : '#4A8FA3'}`,
+                    color: !lifelines[currentTeam]?.callTeammate ? '#3a4a50' : '#9BBFCC',
                     opacity: !lifelines[currentTeam]?.callTeammate ? 0.4 : 1,
                     cursor: !lifelines[currentTeam]?.callTeammate ? 'not-allowed' : 'pointer',
                     textDecoration: !lifelines[currentTeam]?.callTeammate ? 'line-through' : 'none',
+                    fontFamily: "'DM Sans', sans-serif", fontWeight: 500,
                   }}
-                  onMouseEnter={e => { if (lifelines[currentTeam]?.callTeammate) e.currentTarget.style.filter = 'brightness(1.2)'; }}
-                  onMouseLeave={e => { e.currentTarget.style.filter = 'none'; }}>
+                  onMouseEnter={e => { if (lifelines[currentTeam]?.callTeammate) e.currentTarget.style.transform = 'scale(1.04)'; }}
+                  onMouseLeave={e => { e.currentTarget.style.transform = 'scale(1)'; }}>
                   📞 Call Teammate — {teamNames[currentTeam]}
                 </button>
               </>
@@ -198,10 +205,10 @@ export default function QuestionModal({ categoryId, points, question, activeTeam
           </div>
           {phase === 'reveal' && (
             <button onClick={() => onClose(winner)}
-              className="ml-auto px-8 py-3 rounded-2xl font-black text-lg cursor-pointer transition-all"
-              style={{ backgroundColor: C.accent, color: '#1a2332', boxShadow: `0 4px 20px rgba(136,180,200,0.25)` }}
-              onMouseEnter={e => { e.currentTarget.style.backgroundColor = C.accentDim; e.currentTarget.style.color = C.text; }}
-              onMouseLeave={e => { e.currentTarget.style.backgroundColor = C.accent; e.currentTarget.style.color = '#1a2332'; }}>
+              className="ml-auto px-8 py-3 rounded-2xl text-lg cursor-pointer transition-all"
+              style={{ backgroundColor: C.accent, color: '#1A1A1D', fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 800 }}
+              onMouseEnter={e => { e.currentTarget.style.transform = 'scale(1.04)'; }}
+              onMouseLeave={e => { e.currentTarget.style.transform = 'scale(1)'; }}>
               Continue →
             </button>
           )}
