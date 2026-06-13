@@ -182,6 +182,7 @@ export default function App() {
           teamNames={teamNames}
           lifelines={lifelines}
           onClose={closeQuestion}
+          onBack={() => setActiveQuestion(null)}
           onUseLifeline={useLifeline}
           onSwitchTeam={setActiveTeam}
         />

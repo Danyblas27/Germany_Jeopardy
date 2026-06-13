@@ -4,7 +4,7 @@ import { C } from '../App';
 
 const LETTERS = ['A', 'B', 'C', 'D'];
 
-export default function QuestionModal({ categoryId, points, question, activeTeam, teamNames, lifelines, onClose, onUseLifeline, onSwitchTeam }) {
+export default function QuestionModal({ categoryId, points, question, activeTeam, teamNames, lifelines, onClose, onBack, onUseLifeline, onSwitchTeam }) {
   const category = CATEGORIES.find(c => c.id === categoryId);
   const catColor = category?.color ?? { bg: '#13242E', label: C.catLabelLight, hover: '#1E3A4A' };
 
@@ -85,12 +85,22 @@ export default function QuestionModal({ categoryId, points, question, activeTeam
             </div>
           </div>
 
-          {/* Phase badge */}
+          {/* Phase badge + back button */}
           {phase === 'answering' && (
-            <div className="px-4 py-2 rounded-xl text-sm"
-              style={{ backgroundColor: '#1E3A4A', border: `1px solid ${C.accentDim}`, color: C.accent,
-                       fontFamily: "'DM Sans', sans-serif", fontWeight: 500 }}>
-              {teamNames[firstTeam]}'s Turn
+            <div className="flex items-center gap-3">
+              <div className="px-4 py-2 rounded-xl text-sm"
+                style={{ backgroundColor: '#1E3A4A', border: `1px solid ${C.accentDim}`, color: C.accent,
+                         fontFamily: "'DM Sans', sans-serif", fontWeight: 500 }}>
+                {teamNames[firstTeam]}'s Turn
+              </div>
+              <button onClick={onBack}
+                className="px-4 py-2 rounded-xl text-sm cursor-pointer transition-all"
+                style={{ backgroundColor: C.panel, border: `1px solid #2a3a44`, color: C.textDim,
+                         fontFamily: "'DM Sans', sans-serif", fontWeight: 500 }}
+                onMouseEnter={e => { e.currentTarget.style.transform = 'scale(1.04)'; }}
+                onMouseLeave={e => { e.currentTarget.style.transform = 'scale(1)'; }}>
+                Back
+              </button>
             </div>
           )}
           {phase === 'steal' && (
@@ -158,6 +168,20 @@ export default function QuestionModal({ categoryId, points, question, activeTeam
             style={{ backgroundColor: C.stealBg, border: `1px solid ${C.stealBorder}`, color: C.stealText,
                      fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 800 }}>
             {teamNames[firstTeam]} answered incorrectly — {teamNames[stealTeam]}, you can steal ${points}!
+          </div>
+        )}
+
+        {/* ── Insight ── */}
+        {phase === 'reveal' && question.insight && (
+          <div className="rounded-2xl px-6 py-4 flex gap-3 items-start"
+            style={{ backgroundColor: '#1a2a1a', border: `1px solid #2a4a2a` }}>
+            <span style={{ color: '#6fcf6a', fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 700, fontSize: '0.85rem', whiteSpace: 'nowrap', paddingTop: '2px' }}>
+              DID YOU KNOW?
+            </span>
+            <p className="text-sm leading-relaxed m-0"
+              style={{ color: C.text, fontFamily: "'DM Sans', sans-serif", fontWeight: 400 }}>
+              {question.insight}
+            </p>
           </div>
         )}
 

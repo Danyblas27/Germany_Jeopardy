@@ -36,13 +36,22 @@ function TeamPanel({ teamId, teamName, score, lifelines, isActive, onSetActive, 
           </form>
         ) : (
           <>
-            <h2
-              className="text-2xl cursor-pointer transition-colors"
-              style={{ color: isActive ? C.accent : C.text, fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 600 }}
+            <div className="flex items-center gap-2 cursor-pointer group"
               onClick={() => { setNameInput(teamName); onStartEdit(teamId); }}
               title="Click to rename">
-              {teamName}
-            </h2>
+              <h2
+                className="text-2xl transition-colors"
+                style={{ color: isActive ? C.accent : C.text, fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 600 }}>
+                {teamName}
+              </h2>
+              <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
+                className="transition-opacity"
+                style={{ color: C.textDim, opacity: 0.4, marginTop: '2px', flexShrink: 0 }}>
+                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+              </svg>
+            </div>
             <button onClick={() => onSetActive(teamId)}
               className="text-xs px-3 py-1 rounded-full cursor-pointer transition-all"
               style={isActive
