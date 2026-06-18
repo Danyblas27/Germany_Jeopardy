@@ -3,31 +3,31 @@ export const CATEGORIES = [
     id: 'random-facts',
     name: 'Random Facts',
     emoji: '🇩🇪',
-    color: { bg: '#2A4A62', label: '#A8C8DC', hover: '#315572' },
+    color: { bg: '#2A4A62', label: '#DCEEF6', hover: '#315572' },
   },
   {
     id: 'food-drinks',
     name: 'Food & Drinks',
     emoji: '🥨',
-    color: { bg: '#4A3820', label: '#D4B882', hover: '#564226' },
+    color: { bg: '#4A3820', label: '#F2E4C4', hover: '#564226' },
   },
   {
     id: 'culture',
     name: 'Culture & Traditions',
     emoji: '🏰',
-    color: { bg: '#3A2A50', label: '#C0A0D8', hover: '#453060' },
+    color: { bg: '#3A2A50', label: '#EBDCF4', hover: '#453060' },
   },
   {
     id: 'sports',
     name: 'World Cup & Sports',
     emoji: '⚽',
-    color: { bg: '#1E3D28', label: '#88C898', hover: '#244830' },
+    color: { bg: '#1E3D28', label: '#DCF2E2', hover: '#244830' },
   },
   {
     id: 'brands',
     name: 'Brands & Inventions',
     emoji: '🏭',
-    color: { bg: '#4A2028', label: '#D89098', hover: '#562530' },
+    color: { bg: '#4A2028', label: '#F6DCE0', hover: '#562530' },
   },
 ];
 

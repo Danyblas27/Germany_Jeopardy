@@ -65,8 +65,8 @@ function TeamPanel({ teamId, teamName, score, lifelines, isActive, onSetActive, 
 
       {/* ── Score ── */}
       <div className="text-center py-1">
-        <div className="text-6xl" style={{ color: C.accent, fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 800 }}>
-          ${score.toLocaleString()}
+        <div className="text-6xl" style={{ color: '#B5AFA0', fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 800 }}>
+          {score.toLocaleString()} <span className="text-2xl" style={{ color: C.textDim }}>pts</span>
         </div>
       </div>
 

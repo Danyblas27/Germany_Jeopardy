@@ -81,7 +81,7 @@ export default function QuestionModal({ categoryId, points, question, activeTeam
               <div className="text-xs uppercase tracking-widest" style={{ color: catColor.label, fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 600 }}>
                 {category?.name}
               </div>
-              <div className="text-3xl" style={{ color: C.accent, fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 800 }}>${points}</div>
+              <div className="text-3xl" style={{ color: '#B5AFA0', fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 800 }}>{points} pts</div>
             </div>
           </div>
 
@@ -116,7 +116,7 @@ export default function QuestionModal({ categoryId, points, question, activeTeam
                 border: `1px solid ${winner ? C.correctText : C.wrongText}`,
                 color: winner ? C.correctText : C.wrongText,
                 fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 800 }}>
-              {winner ? `${teamNames[winner]} wins $${points}!` : 'No points awarded'}
+              {winner ? `${teamNames[winner]} wins ${points} points!` : 'No points awarded'}
             </div>
           )}
         </div>
@@ -167,7 +167,7 @@ export default function QuestionModal({ categoryId, points, question, activeTeam
           <div className="text-center py-3 rounded-2xl text-base animate-pulse"
             style={{ backgroundColor: C.stealBg, border: `1px solid ${C.stealBorder}`, color: C.stealText,
                      fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 800 }}>
-            {teamNames[firstTeam]} answered incorrectly — {teamNames[stealTeam]}, you can steal ${points}!
+            {teamNames[firstTeam]} answered incorrectly — {teamNames[stealTeam]}, you can steal {points} points!
           </div>
         )}
 

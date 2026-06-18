@@ -111,7 +111,7 @@ export default function App() {
               }}
             >
               <span className="text-3xl">{cat.emoji}</span>
-              <span className="text-sm leading-snug" style={{ color: cat.color.label, fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 600 }}>
+              <span className="text-2xl leading-snug" style={{ color: cat.color.label, fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 600 }}>
                 {cat.name}
               </span>
             </div>
@@ -130,14 +130,14 @@ export default function App() {
                   style={done
                     ? { backgroundColor: '#13242E', color: '#2a3a44', cursor: 'not-allowed',
                         fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 800 }
-                    : { backgroundColor: cat.color.bg, color: C.accent, cursor: 'pointer',
+                    : { backgroundColor: cat.color.bg, color: '#B5AFA0', cursor: 'pointer',
                         boxShadow: '0 2px 8px rgba(0,0,0,0.35)',
                         fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 800 }
                   }
                   onMouseEnter={e => { if (!done) e.currentTarget.style.backgroundColor = cat.color.hover; }}
                   onMouseLeave={e => { if (!done) e.currentTarget.style.backgroundColor = cat.color.bg; }}
                 >
-                  {done ? '' : `$${points}`}
+                  {done ? '' : points}
                 </button>
               );
             })
