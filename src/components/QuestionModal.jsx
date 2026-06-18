@@ -4,7 +4,7 @@ import { C } from '../App';
 
 const LETTERS = ['A', 'B', 'C', 'D'];
 
-export default function QuestionModal({ categoryId, points, question, activeTeam, teamNames, lifelines, onClose, onBack, onUseLifeline, onSwitchTeam }) {
+export default function QuestionModal({ categoryId, points, question, activeTeam, teamNames, lifelines, onClose, onBack, onUseLifeline, onSwitchTeam, onChangeQuestion, changeQuestionUses }) {
   const category = CATEGORIES.find(c => c.id === categoryId);
   const catColor = category?.color ?? { bg: '#13242E', label: C.catLabelLight, hover: '#1E3A4A' };
 
@@ -81,7 +81,7 @@ export default function QuestionModal({ categoryId, points, question, activeTeam
               <div className="text-xs uppercase tracking-widest" style={{ color: catColor.label, fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 600 }}>
                 {category?.name}
               </div>
-              <div className="text-3xl" style={{ color: '#B5AFA0', fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 800 }}>{points} pts</div>
+              <div className="text-3xl" style={{ color: '#FDF8EB', fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 800 }}>{points} pts</div>
             </div>
           </div>
 
@@ -191,39 +191,61 @@ export default function QuestionModal({ categoryId, points, question, activeTeam
             {phase !== 'reveal' && (
               <>
                 {/* 50/50 — lavanda pizarra */}
+                {/* 50/50 — always active */}
                 <button onClick={handle50}
-                  disabled={!lifelines[currentTeam]?.fiftyFifty || hiddenIdxs.length > 0}
+                  disabled={hiddenIdxs.length > 0}
                   className="px-4 py-2 rounded-xl text-sm transition-all"
                   style={{
                     backgroundColor: '#1E3A4A',
-                    border: `1.5px solid ${(!lifelines[currentTeam]?.fiftyFifty || hiddenIdxs.length > 0) ? '#2a3a44' : '#4A8FA3'}`,
-                    color: (!lifelines[currentTeam]?.fiftyFifty || hiddenIdxs.length > 0) ? '#3a4a50' : '#9BBFCC',
-                    opacity: (!lifelines[currentTeam]?.fiftyFifty || hiddenIdxs.length > 0) ? 0.4 : 1,
-                    cursor: (!lifelines[currentTeam]?.fiftyFifty || hiddenIdxs.length > 0) ? 'not-allowed' : 'pointer',
-                    textDecoration: (!lifelines[currentTeam]?.fiftyFifty) ? 'line-through' : 'none',
+                    border: `1.5px solid ${hiddenIdxs.length > 0 ? '#2a3a44' : '#4A8FA3'}`,
+                    color: hiddenIdxs.length > 0 ? '#3a4a50' : '#9BBFCC',
+                    opacity: hiddenIdxs.length > 0 ? 0.4 : 1,
+                    cursor: hiddenIdxs.length > 0 ? 'not-allowed' : 'pointer',
                     fontFamily: "'DM Sans', sans-serif", fontWeight: 500,
                   }}
-                  onMouseEnter={e => { if (lifelines[currentTeam]?.fiftyFifty && hiddenIdxs.length === 0) e.currentTarget.style.transform = 'scale(1.04)'; }}
+                  onMouseEnter={e => { if (hiddenIdxs.length === 0) e.currentTarget.style.transform = 'scale(1.04)'; }}
                   onMouseLeave={e => { e.currentTarget.style.transform = 'scale(1)'; }}>
                   ✂️ 50/50 — {teamNames[currentTeam]}
                 </button>
 
+                {/* Call Teammate — always active */}
                 <button onClick={handleCall}
-                  disabled={!lifelines[currentTeam]?.callTeammate}
-                  className="px-4 py-2 rounded-xl text-sm transition-all"
+                  className="px-4 py-2 rounded-xl text-sm transition-all cursor-pointer"
                   style={{
                     backgroundColor: '#1E3A4A',
-                    border: `1.5px solid ${!lifelines[currentTeam]?.callTeammate ? '#2a3a44' : '#4A8FA3'}`,
-                    color: !lifelines[currentTeam]?.callTeammate ? '#3a4a50' : '#9BBFCC',
-                    opacity: !lifelines[currentTeam]?.callTeammate ? 0.4 : 1,
-                    cursor: !lifelines[currentTeam]?.callTeammate ? 'not-allowed' : 'pointer',
-                    textDecoration: !lifelines[currentTeam]?.callTeammate ? 'line-through' : 'none',
+                    border: '1.5px solid #4A8FA3',
+                    color: '#9BBFCC',
                     fontFamily: "'DM Sans', sans-serif", fontWeight: 500,
                   }}
-                  onMouseEnter={e => { if (lifelines[currentTeam]?.callTeammate) e.currentTarget.style.transform = 'scale(1.04)'; }}
+                  onMouseEnter={e => { e.currentTarget.style.transform = 'scale(1.04)'; }}
                   onMouseLeave={e => { e.currentTarget.style.transform = 'scale(1)'; }}>
                   📞 Call Teammate — {teamNames[currentTeam]}
                 </button>
+
+                {/* Change Question — ≤300 pts, shows remaining uses, never disabled */}
+                {points <= 300 && (
+                  <button
+                    onClick={() => onChangeQuestion(points, currentTeam)}
+                    className="px-4 py-2 rounded-xl text-sm transition-all cursor-pointer flex items-center gap-2"
+                    style={{
+                      backgroundColor: '#1E2A3A',
+                      border: '1.5px solid #6A5A9A',
+                      color: '#B09ADA',
+                      fontFamily: "'DM Sans', sans-serif", fontWeight: 500,
+                    }}
+                    onMouseEnter={e => { e.currentTarget.style.transform = 'scale(1.04)'; e.currentTarget.style.backgroundColor = '#252f42'; }}
+                    onMouseLeave={e => { e.currentTarget.style.transform = 'scale(1)'; e.currentTarget.style.backgroundColor = '#1E2A3A'; }}
+                  >
+                    🔄 Change Question — English
+                    <span
+                      className="px-2 py-0.5 rounded-full text-xs font-bold"
+                      style={{ backgroundColor: '#2e2050', color: changeQuestionUses > 0 ? '#B09ADA' : '#6a5a8a' }}
+                    >
+                      {Math.max(changeQuestionUses, 0)}/3
+                    </span>
+                  </button>
+                )}
+
               </>
             )}
           </div>

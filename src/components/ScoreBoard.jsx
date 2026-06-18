@@ -2,16 +2,8 @@ import { useState } from 'react';
 import { C } from '../App';
 
 
-const LIFELINE_STYLES = {
-  callTeammate: {
-    available: { bg: '#1E3A4A', border: '#4A8FA3', text: '#9BBFCC' },
-    used:      { bg: '#13242E', border: '#2a3a44', text: '#3a4a50' },
-  },
-  fiftyFifty: {
-    available: { bg: '#1E3A4A', border: '#4A8FA3', text: '#9BBFCC' },
-    used:      { bg: '#13242E', border: '#2a3a44', text: '#3a4a50' },
-  },
-};
+// Lifelines never disable — always show as available
+const LIFELINE_STYLE = { bg: '#1E3A4A', border: '#4A8FA3', text: '#9BBFCC' };
 
 function TeamPanel({ teamId, teamName, score, lifelines, isActive, onSetActive, onAdjustScore, onEditName, editingName, onStartEdit, onUseLifeline }) {
   const [nameInput, setNameInput] = useState(teamName);
@@ -65,7 +57,7 @@ function TeamPanel({ teamId, teamName, score, lifelines, isActive, onSetActive, 
 
       {/* ── Score ── */}
       <div className="text-center py-1">
-        <div className="text-6xl" style={{ color: '#B5AFA0', fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 800 }}>
+        <div className="text-6xl" style={{ color: '#FDF8EB', fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 800 }}>
           {score.toLocaleString()} <span className="text-2xl" style={{ color: C.textDim }}>pts</span>
         </div>
       </div>
@@ -89,33 +81,27 @@ function TeamPanel({ teamId, teamName, score, lifelines, isActive, onSetActive, 
         ))}
       </div>
 
-      {/* ── Lifelines ── */}
+      {/* ── Lifelines — always active ── */}
       <div className="flex gap-2">
-        {(['callTeammate', 'fiftyFifty']).map(key => {
-          const available = lifelines[key];
-          const s = LIFELINE_STYLES[key][available ? 'available' : 'used'];
-          const label = key === 'callTeammate' ? '📞 Call Teammate' : '✂️  50/50';
-          return (
-            <button key={key}
-              onClick={() => available && onUseLifeline(teamId, key)}
-              disabled={!available}
-              className="flex-1 py-2 rounded-xl text-sm transition-all"
-              style={{
-                backgroundColor: s.bg,
-                border: `1.5px solid ${s.border}`,
-                color: s.text,
-                cursor: available ? 'pointer' : 'not-allowed',
-                textDecoration: available ? 'none' : 'line-through',
-                opacity: available ? 1 : 0.45,
-                fontFamily: "'DM Sans', sans-serif",
-                fontWeight: 500,
-              }}
-              onMouseEnter={e => { if (available) e.currentTarget.style.transform = 'scale(1.04)'; }}
-              onMouseLeave={e => { e.currentTarget.style.transform = 'scale(1)'; }}>
-              {label}
-            </button>
-          );
-        })}
+        {[
+          { key: 'callTeammate', label: '📞 Call Teammate' },
+          { key: 'fiftyFifty',   label: '✂️  50/50' },
+        ].map(({ key, label }) => (
+          <button key={key}
+            onClick={() => onUseLifeline(teamId, key)}
+            className="flex-1 py-2 rounded-xl text-sm transition-all cursor-pointer"
+            style={{
+              backgroundColor: LIFELINE_STYLE.bg,
+              border: `1.5px solid ${LIFELINE_STYLE.border}`,
+              color: LIFELINE_STYLE.text,
+              fontFamily: "'DM Sans', sans-serif",
+              fontWeight: 500,
+            }}
+            onMouseEnter={e => { e.currentTarget.style.transform = 'scale(1.04)'; }}
+            onMouseLeave={e => { e.currentTarget.style.transform = 'scale(1)'; }}>
+            {label}
+          </button>
+        ))}
       </div>
     </div>
   );
